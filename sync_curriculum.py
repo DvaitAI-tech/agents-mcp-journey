@@ -35,6 +35,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -233,15 +234,24 @@ def upsert(url: str, key: str, table: str, rows: list[dict]) -> None:
             f"HTTP {e.code} from Supabase on '{table}': {body}\n"
             "Did you run learning_curriculum.sql + learning_modules.sql first?"
         )
+    except urllib.error.URLError as e:
+        host = urllib.parse.urlsplit(url).hostname
+        raise SystemExit(
+            f"Could not reach Supabase host '{host}' ({e.reason}).\n"
+            f"That project URL may be wrong or the project may not exist.\n"
+            f"Open https://{host} in a browser — if it doesn't load, fix SUPABASE_URL\n"
+            f"(in your .env / SUPABASE_ENV_FILE) to a real, existing Supabase project."
+        )
 
 
 def main() -> None:
     print(f"Parsing markdown curriculum under {MODULES_DIR.name}/ ...")
     curriculum_rows, progress_rows = build()
     url, key = find_creds()
-    print(f"Upserting {len(curriculum_rows)} modules → learning_curriculum ...")
+    print(f"  target host: {urllib.parse.urlsplit(url).hostname}")
+    print(f"Upserting {len(curriculum_rows)} modules -> learning_curriculum ...")
     upsert(url, key, "learning_curriculum", curriculum_rows)
-    print(f"Upserting {len(progress_rows)} progress rows → learning_modules ...")
+    print(f"Upserting {len(progress_rows)} progress rows -> learning_modules ...")
     upsert(url, key, "learning_modules", progress_rows)
     print(f"OK - Synced. Modules: {', '.join(r['slug'] for r in curriculum_rows)}")
 
