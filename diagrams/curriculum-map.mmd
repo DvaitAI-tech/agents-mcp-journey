@@ -1,0 +1,37 @@
+flowchart TD
+    START([Start: June 2026]) --> F
+
+    subgraph F [Foundations]
+        direction TB
+        M1["M1 · What is an agent<br/>+ tool/function calling<br/><i>lab: dissect generator.py</i>"]
+        M2["M2 · MCP deep dive<br/>host/client/server, transports<br/><i>lab: MCP server for bank-analyzer</i>"]
+        M1 --> M2
+    end
+
+    subgraph B [Building agents]
+        direction TB
+        M3["M3 · Agent types + RAG<br/>reflex / ReAct / RAG / planning<br/><i>lab: RAG over NK notes (ChromaDB)</i>"]
+        M4["M4 · Multi-agent orchestration<br/>LangGraph, supervisor/handoff<br/><i>lab: skill45-video crew</i>"]
+        M3 --> M4
+    end
+
+    subgraph P [Protocols & framework]
+        direction TB
+        M5["M5 · A2A protocol + gateway<br/>agent cards, discovery, Telegram<br/><i>lab: two agents talk</i>"]
+        M6["M6 · Framework + capstone<br/>extract NK//CLAW, security, evals<br/><i>lab: reusable framework</i>"]
+        M5 --> M6
+    end
+
+    F --> B --> P --> GOAL([Goal: consultant-level<br/>agents & MCP · Dec 2026])
+
+    NKOS["NK//OS dashboard<br/>daily Learning task = reminder"]
+    F -.-> NKOS
+
+    classDef found fill:#00ffe022,stroke:#00ffe0,color:#e8f7f5
+    classDef build fill:#a78bfa22,stroke:#a78bfa,color:#efeaff
+    classDef proto fill:#f7c94822,stroke:#f7c948,color:#fff6df
+    classDef os fill:#ff4f7b22,stroke:#ff4f7b,color:#ffe4ec
+    class M1,M2 found
+    class M3,M4 build
+    class M5,M6 proto
+    class NKOS os

@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local env / secrets (the sync script reads creds from nk-website_personal/.env.local,
+# which lives OUTSIDE this repo — nothing secret should ever land here)
+.env
+.env.*

@@ -1,0 +1,29 @@
+flowchart TB
+    GOAL([User goal]) --> ORCH
+
+    subgraph AGENT [The Agent]
+        direction TB
+        ORCH["Orchestrator / Loop<br/><i>your Python — runs the cycle</i>"]
+        BRAIN["Brain (LLM)<br/><i>reasons, decides next action</i>"]
+        MEM["Memory<br/><i>the messages list (so far)</i>"]
+        TOOLS["Tools<br/><i>calculator, search_news, read_file…</i>"]
+
+        ORCH -->|"1 send goal + history + tool list"| BRAIN
+        BRAIN -->|"2 'call search_news(topic)'"| ORCH
+        ORCH -->|"3 run the tool"| TOOLS
+        TOOLS -->|"4 result (observation)"| ORCH
+        ORCH -->|"5 append result"| MEM
+        MEM -.->|"included every turn"| ORCH
+        BRAIN -->|"2b 'no tool — done'"| DONE([Final answer])
+    end
+
+    TOOLS -->|reach outside| WORLD[("Real world<br/>web, files, APIs, DB")]
+
+    classDef core fill:#00ffe022,stroke:#00ffe0,color:#e8f7f5
+    classDef brain fill:#a78bfa22,stroke:#a78bfa,color:#efeaff
+    classDef tool fill:#f7c94822,stroke:#f7c948,color:#fff6df
+    classDef world fill:#ff4f7b22,stroke:#ff4f7b,color:#ffe4ec
+    class ORCH,MEM core
+    class BRAIN brain
+    class TOOLS tool
+    class WORLD world

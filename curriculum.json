@@ -1,0 +1,41 @@
+{
+  "_comment": "MODULE METADATA ONLY (title/track/month/summary/lab). The checklist ITEMS and your TICKS now come from each module's modules/<slug>-*/CHECKLIST.md — markdown is the single source of truth. Edit this file only when adding/renaming a module, then run `python sync_curriculum.py` (which reads the CHECKLIST.md files too) to push everything to Supabase.",
+  "modules": [
+    {
+      "slug": "m1", "seq": 1, "num": "M1", "month": 1, "track": "Foundations",
+      "title": "What is an agent + tool calling",
+      "summary": "LLM vs agent, the agent loop, function/tool-calling spec, ReAct.",
+      "lab": "Dissect nk-agent generator.py; build a tool-calling loop on Ollama."
+    },
+    {
+      "slug": "m2", "seq": 2, "num": "M2", "month": 2, "track": "Foundations",
+      "title": "MCP deep dive",
+      "summary": "Host/client/server, primitives, transports (stdio, HTTP/SSE), security.",
+      "lab": "Build an MCP server for bank-analyzer; connect it to Claude Desktop."
+    },
+    {
+      "slug": "m3", "seq": 3, "num": "M3", "month": 3, "track": "Building agents",
+      "title": "Agent types & RAG agent",
+      "summary": "Reflex / ReAct / RAG / planning agents; embeddings, ChromaDB, retrieval.",
+      "lab": "RAG agent over NK notes (ChromaDB + nomic-embed via Ollama)."
+    },
+    {
+      "slug": "m4", "seq": 4, "num": "M4", "month": 4, "track": "Building agents",
+      "title": "Multi-agent orchestration",
+      "summary": "LangGraph state/routing; supervisor/worker vs handoff patterns.",
+      "lab": "Orchestrate skill45-video: research → script → render."
+    },
+    {
+      "slug": "m5", "seq": 5, "num": "M5", "month": 5, "track": "Protocols & framework",
+      "title": "A2A protocol & gateway",
+      "summary": "Agent cards, discovery, delegation; Telegram/Discord gateway.",
+      "lab": "Two agents talk via A2A; Telegram gateway feeds NK//OS reminders."
+    },
+    {
+      "slug": "m6", "seq": 6, "num": "M6", "month": 6, "track": "Protocols & framework",
+      "title": "Framework extraction & capstone",
+      "summary": "Framework design, prompt-injection security, observability, evals.",
+      "lab": "Extract the reusable NK//CLAW framework; capstone multi-agent system."
+    }
+  ]
+}
