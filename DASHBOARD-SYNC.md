@@ -42,22 +42,16 @@ checkboxes: all ticked → **done**, some → **active**, the next module up →
 > A module with no CHECKLIST.md yet (m2–m6) syncs its metadata only and shows
 > "no checklist yet" — its progress row is left untouched until you author one.
 
-## One-time setup (run once in Supabase SQL editor)
-1. `nk-website_personal/supabase/learning_curriculum.sql`  — definition table
-2. `nk-website_personal/supabase/learning_modules.sql`     — progress table
+## One-time setup (run once in your Supabase SQL editor)
+1. [`supabase/learning_curriculum.sql`](supabase/learning_curriculum.sql)  — definition table
+2. [`supabase/learning_modules.sql`](supabase/learning_modules.sql)     — progress table
 
-## Run the dashboard locally
-```bash
-cd Projects/nk-website_personal
-npm run dev                      # http://localhost:3000 → Learning tab
-```
+## Credentials
+`sync_curriculum.py` **never hardcodes creds**. It reads `SUPABASE_URL` /
+`SUPABASE_ANON_KEY` (or `NEXT_PUBLIC_*`) from: env vars → a file in
+`SUPABASE_ENV_FILE` → a local `./.env` (git-ignored). See [`.env.example`](.env.example).
 
-> **Trade-off (by design):** because markdown is the source, the dashboard is
-> read-only — you can't tick on the web anymore; you edit markdown + sync. That's
-> the cost of "one place." Upside: no drift, no double-entry, and your notes/labs
-> live next to the checklist. Module metadata still sits in `curriculum.json`
-> (not markdown) because it's stable and rarely touched — accept that one small
-> JSON file as the "module catalog."
->
-> Creds: `sync_curriculum.py` auto-finds `SUPABASE_URL`/`ANON_KEY` (or the
-> `NEXT_PUBLIC_*` names) from env vars or `nk-website_personal/.env.local`.
+> **Trade-off (by design):** because markdown is the source, any dashboard that
+> reads these tables is read-only — you edit markdown + sync, not the web. Upside:
+> no drift, no double-entry, notes/labs live next to the checklist. Module metadata
+> still sits in `curriculum.json` (stable, rarely touched) as the "module catalog."

@@ -22,11 +22,11 @@ Modules with no CHECKLIST.md yet (m2–m6) sync their metadata only; their
 progress row is left untouched so you can still set it manually on the web
 until you author their checklist.
 
-Zero dependencies (stdlib only). Finds Supabase creds from, in order:
+Zero dependencies (stdlib only). Supabase creds are read (never hardcoded), in order:
   1. env vars SUPABASE_URL / SUPABASE_ANON_KEY (or NEXT_PUBLIC_* equivalents)
-  2. ../nk-website_personal/.env.local
-  3. ../nk-agent/.env.local
-Run nk-website_personal/supabase/learning_curriculum.sql + learning_modules.sql once first.
+  2. a dotenv file pointed to by env var SUPABASE_ENV_FILE
+  3. a local ./.env or ./.env.local in this folder (git-ignored)
+See .env.example. Run the learning_curriculum.sql + learning_modules.sql once first.
 """
 from __future__ import annotations
 
@@ -39,15 +39,20 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PROJECTS = HERE.parent
 CURRICULUM = HERE / "curriculum.json"
 MODULES_DIR = HERE / "modules"
 
-ENV_CANDIDATES = [
-    PROJECTS / "nk-website_personal" / ".env.local",
-    PROJECTS / "nk-agent" / ".env.local",
-    PROJECTS / "nk-agent" / ".env",
-]
+
+def env_candidates() -> list[Path]:
+    """Dotenv files to try for Supabase creds — no project paths hardcoded.
+    Set SUPABASE_ENV_FILE to reuse creds from another project's .env.local."""
+    paths: list[Path] = []
+    custom = os.getenv("SUPABASE_ENV_FILE")
+    if custom:
+        paths.append(Path(custom).expanduser())
+    paths.append(HERE / ".env")
+    paths.append(HERE / ".env.local")
+    return paths
 
 # ── Markdown parsing ─────────────────────────────────────────────────────────
 
@@ -189,7 +194,7 @@ def find_creds() -> tuple[str, str]:
     key = os.getenv("SUPABASE_ANON_KEY") or os.getenv("NEXT_PUBLIC_SUPABASE_ANON_KEY")
     if url and key:
         return url.rstrip("/"), key
-    for path in ENV_CANDIDATES:
+    for path in env_candidates():
         env = _parse_env_file(path)
         url = env.get("SUPABASE_URL") or env.get("NEXT_PUBLIC_SUPABASE_URL")
         key = env.get("SUPABASE_ANON_KEY") or env.get("NEXT_PUBLIC_SUPABASE_ANON_KEY")
@@ -197,7 +202,9 @@ def find_creds() -> tuple[str, str]:
             print(f"  (creds from {path})")
             return url.rstrip("/"), key
     raise SystemExit(
-        "Could not find SUPABASE_URL / SUPABASE_ANON_KEY in env vars or any .env.local."
+        "Could not find SUPABASE_URL / SUPABASE_ANON_KEY.\n"
+        "Set them as env vars, or set SUPABASE_ENV_FILE to a .env file, or create a\n"
+        "local .env here (see .env.example). Creds are never committed."
     )
 
 

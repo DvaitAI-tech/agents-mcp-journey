@@ -2,7 +2,9 @@
 __pycache__/
 *.pyc
 
-# Local env / secrets (the sync script reads creds from nk-website_personal/.env.local,
-# which lives OUTSIDE this repo — nothing secret should ever land here)
+# Local env / secrets — the sync script reads creds from env vars, a path in
+# SUPABASE_ENV_FILE, or a local .env (see .env.example). Real .env* never commit.
 .env
 .env.*
+# ...but DO track the example template
+!.env.example

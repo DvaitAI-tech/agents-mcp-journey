@@ -46,7 +46,15 @@ Every month = one module. Each module has three parts:
 
 ## Daily reminder
 
-The Learning task that appears each day on the [NK//OS dashboard](https://nk-website-personal.vercel.app/dashboard) is your reminder. It's generated from the next item in [TRACKER.md](TRACKER.md). Check it off there when done.
+The Learning task that appears each day on my personal NK//OS dashboard is the reminder — generated from the next item in [TRACKER.md](TRACKER.md).
+
+## Sync to a dashboard (optional)
+
+`sync_curriculum.py` can push this curriculum + progress to your own Supabase (read by a dashboard — see [DASHBOARD-SYNC.md](DASHBOARD-SYNC.md)). It **never hardcodes credentials**: copy [`.env.example`](.env.example) to `.env` (git-ignored) and set `SUPABASE_URL` + `SUPABASE_ANON_KEY`, or set them as env vars, or point `SUPABASE_ENV_FILE` at an existing `.env`. Then:
+
+```bash
+python sync_curriculum.py
+```
 
 ## Commands (via the `claw-learning` skill)
 
